@@ -32,6 +32,7 @@ import (
 	"golang.org/x/term"
 	"sigs.k8s.io/yaml"
 
+	"github.com/inspektor-gadget/inspektor-gadget/pkg/columns/formatter/textcolumns"
 	"github.com/inspektor-gadget/inspektor-gadget/pkg/datasource"
 	"github.com/inspektor-gadget/inspektor-gadget/pkg/datasource/formatters/json"
 	"github.com/inspektor-gadget/inspektor-gadget/pkg/gadget-service/api"
@@ -377,7 +378,7 @@ func (o *cliOperatorInstance) PreStart(gadgetCtx operators.GadgetContext) error 
 
 			defCols := p.GetDefaultColumns()
 			gadgetCtx.Logger().Debugf("default fields: %s", defCols)
-			formatter := p.GetTextColumnsFormatter()
+			formatter := p.GetTextColumnsFormatter(textcolumns.WithShouldTruncate(isTerminal))
 
 			if hasFields {
 				parsedFields := parseFields(fields, defCols)
